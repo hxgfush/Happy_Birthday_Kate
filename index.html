@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kate!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a0dad, #8a2be2, #9370db);
+            padding: 20px;
+            overflow: auto;
+            position: relative;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        
+        .main-card-container {
+            perspective: 1500px;
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+            transform: translateZ(0);
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            width: 100%;
+            height: 60vh;
+            max-height: 600px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        
+        .card.open {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-inside {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            overflow: hidden;
+            transform: translateZ(0);
+        }
+        
+        .card-front {
+            background: linear-gradient(45deg, #8A2BE2, #9370DB);
+            color: white;
+            border: 8px solid #E6E6FA;
+        }
+        
+        .card-inside {
+            background: linear-gradient(135deg, #E6E6FA, #D8BFD8);
+            transform: rotateY(180deg);
+            color: #4B0082;
+            justify-content: flex-start;
+            padding: 40px 30px 30px;
+        }
+        
+        .friends-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .friends-section.visible {
+            display: block;
+        }
+        
+        .friends-section h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .friends-cards-container {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .friends-cards-container.visible {
+            display: flex;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .friend-card {
+            width: 320px;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* Animation delays for more cards */
+        .friend-card:nth-child(1) { animation-delay: 0.1s; }
+        .friend-card:nth-child(2) { animation-delay: 0.2s; }
+        .friend-card:nth-child(3) { animation-delay: 0.3s; }
+        .friend-card:nth-child(4) { animation-delay: 0.4s; }
+        .friend-card:nth-child(5) { animation-delay: 0.5s; }
+        .friend-card:nth-child(6) { animation-delay: 0.6s; }
+        .friend-card:nth-child(7) { animation-delay: 0.7s; }
+        .friend-card:nth-child(8) { animation-delay: 0.8s; }
+        .friend-card:nth-child(9) { animation-delay: 0.9s; }
+        .friend-card:nth-child(10) { animation-delay: 1.0s; }
+        .friend-card:nth-child(11) { animation-delay: 1.1s; }
+        .friend-card:nth-child(12) { animation-delay: 1.2s; }
+        
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .friend-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .friend-card-inner.open {
+            transform: rotateY(180deg);
+        }
+        
+        .friend-card-front, .friend-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .friend-card-front {
+            background: linear-gradient(45deg, #BA55D3, #DA70D6);
+            color: white;
+            border: 5px solid #E6E6FA;
+        }
+        
+        .friend-card-back {
+            background: linear-gradient(135deg, #E6E6FA, #D8BFD8);
+            transform: rotateY(180deg);
+            color: #4B0082;
+            justify-content: flex-start;
+            padding: 25px 20px 20px;
+            overflow-y: auto;
+        }
+        
+        .long-message-container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        /* Media content styles */
+        .media-container {
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .card-video {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .media-caption {
+            font-size: 0.9rem;
+            color: #6A0DAD;
+            text-align: center;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        /* Audio Player Styles */
+        .audio-player {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .custom-audio {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 5px;
+        }
+        
+        .audio-caption {
+            font-size: 0.9rem;
+            color: #8A2BE2;
+            text-align: center;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        /* Custom audio player styling */
+        .custom-audio::-webkit-media-controls-panel {
+            background-color: #E6E6FA;
+            border-radius: 5px;
+        }
+        
+        .custom-audio::-webkit-media-controls-play-button {
+            background-color: #8A2BE2;
+            border-radius: 50%;
+        }
+        
+        .custom-audio::-webkit-media-controls-current-time-display,
+        .custom-audio::-webkit-media-controls-time-remaining-display {
+            color: #8A2BE2;
+        }
+        
+        .custom-audio::-webkit-media-controls-timeline {
+            background-color: #D8BFD8;
+            border-radius: 5px;
+        }
+        
+        .custom-audio::-webkit-media-controls-volume-slider {
+            background-color: #D8BFD8;
+            border-radius: 5px;
+        }
+        
+        .scrollable-content {
+            overflow-y: auto;
+            padding-right: 10px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .scrollable-content::-webkit-scrollbar,
+        .friend-card-back::-webkit-scrollbar,
+        .long-message-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-track,
+        .friend-card-back::-webkit-scrollbar-track,
+        .long-message-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        
+        .scrollable-content::-webkit-scrollbar-thumb,
+        .friend-card-back::-webkit-scrollbar-thumb,
+        .long-message-container::-webkit-scrollbar-thumb {
+            background: #8A2BE2;
+            border-radius: 10px;
+        }
+        
+        /* Responsive Envelope Styles */
+        .envelope {
+            width: 200px;
+            height: 150px;
+            background: #BA55D3;
+            position: relative;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            border-top: 75px solid #DA70D6;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            z-index: 2;
+        }
+        
+        .envelope:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-bottom: 75px solid #9932CC;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+        }
+        
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: #FF69B4;
+            z-index: 3;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #FF69B4;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -20px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #8A2BE2;
+        }
+        
+        h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #8A2BE2;
+            text-align: center;
+            width: 100%;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+        
+        .friend-message {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        .message {
+            font-style: italic;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border-left: 5px solid #8A2BE2;
+            width: 90%;
+        }
+        
+        .friend-message-container {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .memory-section {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #BA55D3;
+        }
+        
+        .memory-title {
+            font-weight: bold;
+            color: #8A2BE2;
+            margin-bottom: 5px;
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .balloon {
+            width: 40px;
+            height: 55px;
+            border-radius: 50%;
+            margin: 0 8px;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: #4B0082;
+        }
+        
+        .balloon:nth-child(1) {
+            background: #8A2BE2;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: #BA55D3;
+            animation-delay: 0.7s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: #DA70D6;
+            animation-delay: 1.4s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: #DDA0DD;
+            animation-delay: 2.1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .click-instruction {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: pulse 2s infinite;
+        }
+        
+        .friend-click-instruction {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+        
+        .music-control i {
+            font-size: 28px;
+            color: #8A2BE2;
+        }
+        
+        /* Dog Gallery Footer */
+        .dog-gallery {
+            width: 100%;
+            background: linear-gradient(135deg, #8A2BE2, #6A0DAD);
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .dog-gallery.visible {
+            display: block;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .gallery-header h2 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gallery-header p {
+            color: #E6E6FA;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .dog-card {
+            background: rgb(250, 222, 255);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .dog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dog-image {
+            width: 100%;
+            height: 100px;
+            object-fit:cover;
+            object-position: 50% 30%;
+        }
+        
+        .dog-image-aria {
+            width: 100%;
+            height: 100px;
+            object-fit:cover;
+            object-position: 50% 50%;
+        }
+        
+        .dog-info {
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .dog-name {
+            font-size: 1.3rem;
+            color: #8A2BE2;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .dog-breed {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .dog-description {
+            font-size: 0.9rem;
+            color: #310631;
+            line-height: 1.4;
+        }
+        
+        /* Confetti styles */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #f0f;
+            opacity: 0;
+            top: -10px;
+            z-index: 1000;
+            animation: fall linear forwards;
+            transform: translateZ(0);
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .confetti.square {
+            border-radius: 0;
+        }
+        
+        .confetti.circle {
+            border-radius: 50%;
+        }
+        
+        .confetti.triangle {
+            width: 0;
+            height: 0;
+            background-color: transparent;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 15px solid;
+        }
+        
+        .confetti.star {
+            background: transparent;
+            position: relative;
+        }
+        
+        .confetti.star:before {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            color: inherit;
+        }
+        
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            h3 {
+                font-size: 1.4rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            /* Responsive envelope for tablets */
+            .envelope {
+                width: 180px;
+                height: 135px;
+            }
+            
+            .envelope:before {
+                border-top: 67.5px solid #DA70D6;
+                border-left: 90px solid transparent;
+                border-right: 90px solid transparent;
+            }
+            
+            .envelope:after {
+                border-bottom: 67.5px solid #9932CC;
+                border-left: 90px solid transparent;
+                border-right: 90px solid transparent;
+            }
+            
+            .heart {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .heart:before, .heart:after {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .heart:before {
+                top: -17.5px;
+            }
+            
+            .heart:after {
+                left: 17.5px;
+            }
+            
+            .friends-cards-container {
+                gap: 20px;
+            }
+            
+            .friend-card {
+                width: 300px;
+                height: 380px;
+            }
+            
+            .dogs-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .dog-image {
+                height: 160px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            .card {
+                height: 50vh;
+            }
+            
+            /* Responsive envelope for phones */
+            .envelope {
+                width: 160px;
+                height: 120px;
+            }
+            
+            .envelope:before {
+                border-top: 60px solid #DA70D6;
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+            }
+            
+            .envelope:after {
+                border-bottom: 60px solid #9932CC;
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+            }
+            
+            .heart {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .heart:before, .heart:after {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .heart:before {
+                top: -15px;
+            }
+            
+            .heart:after {
+                left: 15px;
+            }
+            
+            .balloon {
+                width: 35px;
+                height: 50px;
+            }
+            
+            .friends-cards-container {
+                gap: 15px;
+            }
+            
+            .friend-card {
+                width: 100%;
+                max-width: 320px;
+                height: 360px;
+            }
+            
+            .dogs-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .dog-gallery {
+                padding: 30px 15px;
+            }
+            
+            .gallery-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Birthday Card -->
+        <div class="main-card-container" id="mainCardContainer">
+            <div class="card" id="birthdayCard">
+                <div class="card-front">
+                    <div class="envelope">
+                        <div class="heart"></div>
+                    </div>
+                    <h1>Happy Birthday Kate!</h1>
+                    <p>Click to open your special card</p>
+                    <div class="click-instruction">Click me!</div>
+                </div>
+                <div class="card-inside">
+                    <div class="scrollable-content">
+                        <h2>Happy Birthday Kate!</h2>
+                        <div class="balloons">
+                            <div class="balloon"></div>
+                            <div class="balloon"></div>
+                            <div class="balloon"></div>
+                            <div class="balloon"></div>
+                        </div>
+                        <p>Wishing you a day filled with happiness and a year filled with joy!</p>
+                        <p>May all your dreams and wishes come true on your special day.</p>
+                        <p>You're an amazing friend and I'm so grateful to have you in my life!</p>
+                        
+                        <div class="message">
+                            <p>Dear Kate,</p>
+                            <p>On this special day, We wanted to take a moment to tell you how much you mean to us and how incredibly grateful we are to have you in our lives.</p>
+                            <p>Scroll down to see messages from all your friends!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Friends Section -->
+        <div class="friends-section" id="friendsSection">
+            <h2>Messages from Your Friends</h2>
+        </div>
+        
+        <!-- Friends Cards Container -->
+        <div class="friends-cards-container" id="friendsCardsContainer">
+            <!-- Your Card with Audio Player -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-heart" style="font-size: 2.5rem; margin-bottom: 15px; color: #f8f8f8;"></i>
+                        <h3>From Me</h3>
+                        <p>Click to read my message</p>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>My Special Message</h4>
+                            
+                            <!-- Image with Audio Player -->
+                            <div class="media-container">
+                                <img src="assets/images/bracelet.png" alt="Bracelet" class="card-image">
+                                <!-- Audio Player -->
+                                <div class="audio-player">
+                                    <audio controls class="custom-audio" id="personalAudio">
+                                        <source src="assets/audio/bruno-major.mp3" type="audio/mpeg">
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                    <div class="audio-caption">This is my favorite music you reccommended so far 🎵</div>
+                                </div>
+                            </div>
+                           
+                            <div class="friend-message-container">
+                                <p class="friend-message">Hi Kate, it's been a while. I created this digital card website because you deserve something special.<br><br> Happy birthday… it feels great to write something again for you.<br><br>
+                                        And as I think about those days, memories come rushing back…
+                                        Even though for you, what we had back then was just nothing… like some sort of casual phase… for me, it wasn’t. It was special, because you changed something in me. There was your honesty; instead of leading me on, you chose to be truthful and told me you didn’t want anything serious, and I am very grateful for that.<br><br>
+
+                                        Everything we did, I will cherish. I’m very happy that I met you. You were everything I could ask for, but not everything we want is something we can keep.<br><br>
+
+                                        Once again, happy birthday, and thank you for being part of my life… my favorite chaos.
+                                    </p>
+                            </div>
+                            
+                            <div class="memory-section">
+                                <div class="memory-title">Favorite Memory:</div>
+                                <p>All our late-night conversations where we would talk for hours about everything and nothing at all.</p>
+                            </div>
+                            
+                            <p>With all my love and warmest wishes on your special day!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 1 with Video -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Jerrica Bianny</h3>
+                        <p>Click to read my message</p>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Jerrica's Message</h4>
+                            
+                             <div class="media-container">
+                                <img src="assets/images/kate-jarika.jfif" alt="Mike and Kate" class="card-image">
+                                <div class="media-caption">Remember this fun day at the beach?</div>
+                            </div>
+                            
+                            
+                            <div class="friend-message-container">
+                                <p class="friend-message">hiii katt, happy birthdayy! i feel so lucky to have a friend like youu, someone who genuinely cares. i love how you ask and find ways to comfort me whenever i
+                                     need someone to lean on to. kamo nila maryaa and ebeb, you made nursing school bearable esp kay new ko sa place. you also made me try new things especially sa foods, kay anha gyud 
+                                     ta magkasinabot, you teach me without making me feel dumb hahshaha basta kay i feel safe ra basta mag uban ta and lingaw gyud kay ma rage bait man ka kalingaw nako. sooo mang laag
+                                     nya ta ig balik nako ara 😁😁😁 HAHAHAHAHAJA once again happiest birthdayyy, lahams kita g 💗🥳 i hope na happy ka sa gibuhat namo, plan gyud ni ni ahron tanan HAHAHAHAHAH ni tabang ra ko</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>That time we eat chocolanay and calamares together</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 2 with Video and Image -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Mike</h3>
+                        <p>Click to read my message</p>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Mike's Message</h4>
+                            
+                            <!-- Image Example -->
+                            <div class="media-container">
+                                <img src="assets/images/mike-kate.jpg" alt="Mike and Kate" class="card-image">
+                                <div class="media-caption">Remember this fun day at the beach?</div>
+                            </div>
+                            
+                            <!-- Video Example -->
+                            <div class="media-container">
+                                <video controls class="card-video">
+                                    <source src="assets/videos/mike-message.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="media-caption">Check out this fun compilation!</div>
+                            </div>
+                            
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday Kate! You're one of the most genuine people I know. Thanks for always being there when I need someone to talk to. Have an amazing day!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>Our epic road trip to the beach last summer!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 3 -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Jessica</h3>
+                        <p>Click to read my message</p>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Jessica's Message</h4>
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday to my favorite shopping buddy! I'm so grateful for our friendship. You always know how to make me laugh. Hope your birthday is filled with joy!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>Our spontaneous shopping spree that ended with ice cream at midnight!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 4 with Video -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Alex</h3>
+                        <p>Click to read my message</p>
+                        <div class="friend-click-instruction">Click me!</div>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Alex's Message</h4>
+                            
+                            <!-- Video Example -->
+                            <div class="media-container">
+                                <video controls class="card-video">
+                                    <source src="assets/videos/alex-message.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="media-caption">A birthday serenade just for you!</div>
+                            </div>
+                            
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday Kate! Your positive energy is contagious. Thanks for always seeing the bright side of things. Wishing you all the happiness in the world!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>That karaoke night where we sang our hearts out!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 5 -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Emily</h3>
+                        <p>Click to read my message</p>
+                        <div class="friend-click-instruction">Click me!</div>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Emily's Message</h4>
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday Kate! You're such an inspiration with your kindness and determination. So lucky to have you in my life. Hope your day is magical!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>Our weekly coffee dates that always turn into hours of chatting!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 6 with Video and Audio -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From David</h3>
+                        <p>Click to read my message</p>
+                        <div class="friend-click-instruction">Click me!</div>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>David's Message</h4>
+                            
+                            <!-- Video Example -->
+                            <div class="media-container">
+                                <video controls class="card-video">
+                                    <source src="assets/videos/david-message.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="media-caption">Our hiking adventure!</div>
+                            </div>
+                            
+                            <!-- Audio Example -->
+                            <div class="audio-player">
+                                <audio controls class="custom-audio">
+                                    <source src="assets/audio/david-song.mp3" type="audio/mpeg">
+                                    Your browser does not support the audio element.
+                                </audio>
+                                <div class="audio-caption">A song that reminds me of our friendship</div>
+                            </div>
+                            
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday Kate! You're one of the most thoughtful people I know. Thanks for all the great advice over the years. Have an incredible celebration!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>That hiking trip where we got lost but found an amazing view!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 7 -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Rachel</h3>
+                        <p>Click to read my message</p>
+                        <div class="friend-click-instruction">Click me!</div>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Rachel's Message</h4>
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday Kate! Your creativity and passion inspire everyone around you. So grateful for our friendship and all the amazing conversations we've shared!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>Our pottery class where we created masterpieces (and messes)!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Friend Card 8 with Video -->
+            <div class="friend-card">
+                <div class="friend-card-inner">
+                    <div class="friend-card-front">
+                        <i class="fas fa-user-friends" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h3>From Chris</h3>
+                        <p>Click to read my message</p>
+                        <div class="friend-click-instruction">Click me!</div>
+                    </div>
+                    <div class="friend-card-back">
+                        <div class="long-message-container">
+                            <h4>Chris's Message</h4>
+                            
+                            <!-- Video Example -->
+                            <div class="media-container">
+                                <video controls class="card-video">
+                                    <source src="assets/videos/chris-message.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="media-caption">Our camping trip memories!</div>
+                            </div>
+                            
+                            <div class="friend-message-container">
+                                <p class="friend-message">Happy birthday Kate! Your sense of adventure and willingness to try new things is so inspiring. Here's to many more adventures together!</p>
+                            </div>
+                            <div class="memory-section">
+                                <div class="memory-title">Fun Memory:</div>
+                                <p>That spontaneous camping trip where we saw the most amazing stars!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Dog Gallery Footer -->
+        <div class="dog-gallery" id="dogGallery">
+            <div class="gallery-header">
+                <h2>Kate's Beloved Dogs</h2>
+                <p>Meet the furry friends who bring so much joy to Kate's life! 🐾</p>
+            </div>
+            <div class="dogs-grid">
+                <div class="dog-card">
+                    <img src="assets/dogs/aria.png" alt="Aria" class="dog-image-aria">
+                    <div class="dog-info">
+                        <div class="dog-name">Aria</div>
+                        <div class="dog-description">Hi Mommy, I wish you the happiest birthday! 🎂
+                                        Happy birthday, Mama! 🌸
+                        Thank you for all the lessons, hugs, and love you give every day.
+                        You're our sunshine, and we're so lucky to have you. ☀️💗
+                        </div>
+                    </div>
+                </div>
+                <div class="dog-card">
+                    <img src="assets/dogs/shayla.png" alt="Shayla" class="dog-image">
+                    <div class="dog-info">
+                        <div class="dog-name">Shayla</div>
+                        <div class="dog-description">Hi Mommy, I wish you the happiest birthday! 🎂
+                            Thank you for always taking care of us and loving us no matter what.
+                            I love you so much! 💕
+                        </div>
+                    </div>
+                </div>
+                <div class="dog-card">
+                    <img src="assets/dogs/teddy.png" alt="Husky" class="dog-image">
+                    <div class="dog-info">
+                        <div class="dog-name">Teddy</div>
+                        <div class="dog-description">Happy birthday, Mommy! 🎉
+                            You are the best mom in the whole world.
+                            I hope your day is full of smiles and hugs! 💖
+                        </div>
+                    </div>
+                </div>
+                <div class="dog-card">
+                    <img src="assets/dogs/tucker.png" alt="Dachshund" class="dog-image">
+                    <div class="dog-info">
+                        <div class="dog-name">Tucker</div>
+                        <div class="dog-description">Hi Mommy! 🥰
+                                I wish you a super happy birthday!
+                                You make our lives so bright and full of love.
+                                We love you forever! ❤️
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    
+    <audio id="birthdayMusic" loop>
+        <source src="lalim.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const mainCardContainer = document.getElementById('mainCardContainer');
+        const friendsSection = document.getElementById('friendsSection');
+        const friendsCardsContainer = document.getElementById('friendsCardsContainer');
+        const dogGallery = document.getElementById('dogGallery');
+        const birthdayCard = document.getElementById('birthdayCard');
+        const music = document.getElementById('birthdayMusic');
+        const personalAudio = document.getElementById('personalAudio');
+        const musicControl = document.getElementById('musicControl');
+        const friendCards = document.querySelectorAll('.friend-card-inner');
+        
+        let isMusicPlaying = false;
+        let isCardOpen = false;
+        
+        // Open/close main card on click
+        birthdayCard.addEventListener('click', function() {
+            isCardOpen = !isCardOpen;
+            birthdayCard.classList.toggle('open');
+            
+            // Show friend cards and dog gallery when main card opens
+            if (isCardOpen) {
+                setTimeout(() => {
+                    friendsSection.classList.add('visible');
+                    friendsCardsContainer.classList.add('visible');
+                    dogGallery.classList.add('visible');
+                    // Scroll to friends section
+                    friendsSection.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 800);
+            } else {
+                friendsSection.classList.remove('visible');
+                friendsCardsContainer.classList.remove('visible');
+                dogGallery.classList.remove('visible');
+            }
+            
+            // Play music when card opens
+            if (isCardOpen && !isMusicPlaying) {
+                music.play().catch(e => {
+                    console.log("Audio play failed:", e);
+                    alert("Please click the music button to start the audio");
+                });
+                isMusicPlaying = true;
+                createConfetti();
+            }
+        });
+        
+        // Open/close friend cards
+        friendCards.forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('open');
+            });
+        });
+        
+        // Fix audio conflict - pause background music when personal audio plays
+        if (personalAudio) {
+            personalAudio.addEventListener('play', function() {
+                // Pause background music when personal audio plays
+                if (isMusicPlaying) {
+                    music.pause();
+                    // Update music control icon to show music is paused
+                    musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                }
+            });
+            
+            personalAudio.addEventListener('pause', function() {
+                // Resume background music when personal audio is paused
+                if (isMusicPlaying) {
+                    music.play().catch(e => {
+                        console.log("Background music resume failed:", e);
+                    });
+                    musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            });
+            
+            personalAudio.addEventListener('ended', function() {
+                // Resume background music when personal audio ends
+                if (isMusicPlaying) {
+                    music.play().catch(e => {
+                        console.log("Background music resume failed:", e);
+                    });
+                    musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+            });
+        }
+        
+        // Music control
+        musicControl.addEventListener('click', function(e) {
+            e.stopPropagation();
+            
+            if (isMusicPlaying) {
+                music.pause();
+                isMusicPlaying = false;
+                musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else {
+                music.play().catch(e => {
+                    console.log("Audio play failed:", e);
+                    alert("Could not play audio. Please check if the file exists and is supported.");
+                });
+                isMusicPlaying = true;
+                musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+        });
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#8A2BE2', '#BA55D3', '#DA70D6', '#DDA0DD', '#E6E6FA', '#FF69B4', '#FFD700'];
+            const shapes = ['square', 'circle', 'triangle', 'star'];
+            
+            for (let i = 0; i < 120; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = `confetti ${shapes[Math.floor(Math.random() * shapes.length)]}`;
+                
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                const size = Math.random() * 10 + 5;
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 1;
+                confetti.style.animation = `fall ${duration}s linear ${delay}s forwards`;
+                
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    if (confetti.parentNode) {
+                        confetti.parentNode.removeChild(confetti);
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Auto-play music with user interaction
+        document.body.addEventListener('click', function() {
+            if (!isMusicPlaying && isCardOpen) {
+                music.play().catch(e => {
+                    console.log("Audio play failed:", e);
+                });
+                isMusicPlaying = true;
+            }
+        });
+    </script>
+</body>
+</html>
